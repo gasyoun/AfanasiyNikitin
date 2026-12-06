@@ -1,4 +1,4 @@
-_Created: 19-05-2026 · Last updated: 05-09-2026_
+_Created: 19-05-2026 · Last updated: 06-12-2026_
 
 # CHANGELOG
 
@@ -10,6 +10,9 @@ These versions track the **atlas (site)**. The **dataset** is versioned separate
 
 ## [Unreleased]
 <!-- entries land in changelog_queue/ -- appended via tools/changelog_queue_consume.py, consumed by cut_release.py at release-cut (H3355); direct bullets here are hook-blocked -->
+
+### Fixed
+- **`tools/data_quality.py` no longer destroys `data/QUALITY.md`'s doc contract** — the generator rebuilt the report from scratch and dropped the `_Created: 14-06-2026_` header, the `_Dr. Mārcis Gasūns_` byline and the full blob URL for its own source (downgraded to `../tools/`), so the documented `python tools/build_all.py` silently re-committed a contract regression on every data change. It now carries the creation date over, bumps `Last updated`, emits the canonical blob URL and ends with the byline — regeneration is idempotent (second run byte-identical). Found by the nightly bug hunt, finding F1; see [BUGHUNT-FINDINGS-AfanasiyNikitin-06.12.2026.md](https://github.com/gasyoun/AfanasiyNikitin/blob/main/BUGHUNT-FINDINGS-AfanasiyNikitin-06.12.2026.md).
 
 ## [1.9.6] - 2026-10-12
 ### Added
