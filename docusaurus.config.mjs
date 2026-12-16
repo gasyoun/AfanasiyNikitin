@@ -10,6 +10,9 @@ import { themes as prismThemes } from 'prism-react-renderer';
 const currentLocale = process.env.DOCUSAURUS_CURRENT_LOCALE || 'ru';
 const isEn = currentLocale === 'en';
 
+// The visual index is a static directory, not a Docusaurus SPA route.
+const staticAtlas = { to: 'pathname:///atlas/', target: '_self' };
+
 const siteTitle = isEn ? 'Afanasy Nikitin — Atlas' : 'Афанасий Никитин — Атлас';
 const siteTagline = isEn
   ? "Interactive atlas of merchant Afanasy Nikitin's 1467–1475 journey"
@@ -158,7 +161,7 @@ const config = {
         },
         items: [
           { to: '/put/', label: 'Нарратив', position: 'left' },
-          { to: '/atlas/', label: 'Атлас', position: 'left' },
+          { ...staticAtlas, label: 'Атлас', position: 'left' },
           { to: '/data/', label: 'Данные', position: 'left' },
           {
             href: 'https://github.com/gasyoun/AfanasiyNikitin',
@@ -175,7 +178,7 @@ const config = {
             title: 'Сайт',
             items: [
               { label: 'Нарратив', to: '/put/' },
-              { label: 'Атлас', to: '/atlas/' },
+              { ...staticAtlas, label: 'Атлас' },
               { label: 'Данные', to: '/data/' },
             ],
           },
