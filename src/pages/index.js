@@ -15,7 +15,8 @@ const DOORS = [
     ),
   },
   {
-    to: '/atlas/',
+    to: 'pathname:///atlas/',
+    target: '_self',
     title: <Translate id="landing.atlas.title">Атлас</Translate>,
     description: (
       <Translate id="landing.atlas.description">
@@ -61,7 +62,7 @@ export default function Home() {
         <section className={styles.doors}>
           <div className={`container ${styles.doorsGrid}`}>
             {DOORS.map((door) => (
-              <Link key={door.to} to={door.to} className={styles.doorCard}>
+              <Link key={door.to} to={door.to} target={door.target} className={styles.doorCard}>
                 <h2>{door.title}</h2>
                 <p>{door.description}</p>
               </Link>

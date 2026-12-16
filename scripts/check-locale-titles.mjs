@@ -36,6 +36,20 @@ function titleOf(dir, page) {
   return m[1];
 }
 
+function checkAtlasNavigation(dir) {
+  const home = readFileSync(join(dir, 'index.html'), 'utf-8');
+  const canonical = home.match(/rel="canonical" href="([^"]+)"/)?.[1];
+  if (!canonical) throw new Error('missing homepage canonical URL');
+  const expected = new URL('atlas/', canonical).pathname;
+  const links = Array.from(home.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g), m => m[1]);
+  const atlas = links.filter(url => url === expected || url === expected.slice(0, -1));
+  if (atlas.length < 3 || atlas.some(url => url !== expected)) {
+    throw new Error(`expected header, footer and home to link directly to ${expected}: ${atlas}`);
+  }
+  const visualIndex = readFileSync(join(dir, 'atlas', 'index.html'), 'utf-8');
+  if (!visualIndex.includes('class="ix-card"')) throw new Error('missing static visual index');
+}
+
 function suffixOf(title) {
   const parts = title.split('|');
   return parts[parts.length - 1].trim();
@@ -56,6 +70,9 @@ try {
   build('ru', ruDir);
   console.log('[check-locale-titles] building en ...');
   build('en', enDir);
+
+  checkAtlasNavigation(ruDir);
+  checkAtlasNavigation(enDir);
 
   for (const page of PAGES) {
     const ruTitle = titleOf(ruDir, page);
