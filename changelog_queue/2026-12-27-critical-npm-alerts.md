@@ -1,0 +1,1 @@
+- **Critical npm alerts closed (27-12-2026, Opus 5.6 `claude-opus-5-6`).** `cross-spawn`, `shell-quote` and `proxy-addr` are raised in the lock file; an override raises `websocket-driver` to ^0.8.0 under sockjs, which only the local development server uses.
